@@ -1,0 +1,3 @@
+# Store every file byte-for-byte. Download.bat pulls GitHub's master.zip, and .bat/.cmd files must
+# reach servers as ASCII + CRLF with no BOM, exactly as committed.
+* -text
