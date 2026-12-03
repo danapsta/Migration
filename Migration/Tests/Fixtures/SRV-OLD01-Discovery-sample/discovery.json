@@ -1,0 +1,63 @@
+{
+  "Identity": { "NetBIOS": "SRV-OLD01", "FQDN": "SRV-OLD01.contoso.local", "Domain": "contoso.local", "IPv4": ["10.0.0.10"], "Aliases": [], "AllTokens": ["SRV-OLD01", "SRV-OLD01.contoso.local", "10.0.0.10"] },
+  "System": { "OSName": "Microsoft Windows Server 2012 R2 Standard", "IsDomainController": true, "LegacySource": true },
+  "Network": { "IPConfiguration": [ { "Adapter": "Ethernet0", "Status": "Up", "IPAddress": "10.0.0.10", "PrefixLength": "23", "AddressOrigin": "Manual", "Gateway": "10.0.0.1", "DNSServers": "10.0.0.10, 10.0.0.11" } ] },
+  "Roles": [
+    { "Name": "AD-Domain-Services", "DisplayName": "Active Directory Domain Services", "FeatureType": "Role" },
+    { "Name": "DNS", "DisplayName": "DNS Server", "FeatureType": "Role" },
+    { "Name": "DHCP", "DisplayName": "DHCP Server", "FeatureType": "Role" },
+    { "Name": "Print-Services", "DisplayName": "Print and Document Services", "FeatureType": "Role" },
+    { "Name": "FS-FileServer", "DisplayName": "File Server", "FeatureType": "Role Service" },
+    { "Name": "Web-Server", "DisplayName": "Web Server (IIS)", "FeatureType": "Role" },
+    { "Name": "RSAT-AD-Tools", "DisplayName": "AD DS and AD LDS Tools", "FeatureType": "Feature" }
+  ],
+  "Storage": { "Deduplication": [ { "Volume": "E:", "Enabled": true } ] },
+  "SmbConfig": { "Server": { "EnableSMB1Protocol": true } },
+  "Shares": {
+    "Shares": [
+      { "Name": "Data", "Path": "E:\\Data", "Description": "Company data", "ShareType": "FileSystemDirectory", "FolderEnumerationMode": "AccessBased", "CachingMode": "Manual", "EncryptData": false,
+        "SharePermissions": [ { "AccountName": "CONTOSO\\Domain Users", "AccessRight": "Change", "AccessControlType": "Allow" }, { "AccountName": "BUILTIN\\Administrators", "AccessRight": "Full", "AccessControlType": "Allow" }, { "AccountName": "CONTOSO\\Contractors", "AccessRight": "Read", "AccessControlType": "Deny" } ],
+        "NtfsPermissions": [ { "IdentityReference": "CONTOSO\\Domain Users", "AccessControlType": "Allow", "FileSystemRights": "Modify, Synchronize", "IsInherited": false } ],
+        "Size": { "GB": 120.5, "Files": 250000 } },
+      { "Name": "Users$", "Path": "E:\\Users", "Description": "Home folders", "ShareType": "FileSystemDirectory", "FolderEnumerationMode": "AccessBased", "CachingMode": "None", "EncryptData": false,
+        "SharePermissions": [ { "AccountName": "Everyone", "AccessRight": "Full", "AccessControlType": "Allow" } ],
+        "Size": { "GB": 80, "Files": 90000 } },
+      { "Name": "Scans", "Path": "D:\\Scans", "Description": "MFP scan-to-folder (O'Brien test)", "ShareType": "FileSystemDirectory", "FolderEnumerationMode": "Unrestricted", "CachingMode": "Manual", "EncryptData": false,
+        "SharePermissions": [], "Size": { "GB": 2, "Files": 1200 } },
+      { "Name": "NETLOGON", "Path": "C:\\Windows\\SYSVOL\\sysvol\\contoso.local\\SCRIPTS", "ShareType": "FileSystemDirectory" },
+      { "Name": "print$", "Path": "C:\\Windows\\system32\\spool\\drivers", "ShareType": "FileSystemDirectory" }
+    ],
+    "ActiveSessions": [ { "ClientComputerName": "10.0.0.50", "ClientUserName": "CONTOSO\\scanner", "Dialect": "1.50" } ]
+  },
+  "Dhcp": {
+    "Scopes": [ { "ScopeId": "10.0.0.0", "Name": "LAN", "StartRange": "10.0.0.100", "EndRange": "10.0.1.200", "State": "Active" } ],
+    "ServerOptions": [ { "OptionId": 6, "Name": "DNS Servers", "Value": "10.0.0.10" } ]
+  },
+  "Print": { "Printers": [ { "Name": "HP-Floor1", "ShareName": "HP-Floor1", "DriverName": "HP Universal Printing PCL 6", "PortName": "IP_10.0.0.60" } ] },
+  "Dns": { "RecordsPointingHere": [ { "Zone": "contoso.local", "Name": "SRV-OLD01", "Type": "A", "Data": "10.0.0.10", "MatchedOn": "10.0.0.10", "TTL": "01:00:00" }, { "Zone": "contoso.local", "Name": "files", "Type": "CNAME", "Data": "SRV-OLD01.contoso.local", "MatchedOn": "SRV-OLD01.contoso.local", "TTL": "01:00:00" } ] },
+  "GroupPolicy": [
+    { "Name": "Drive Maps", "IsLinked": true,
+      "DriveMaps": [ { "Letter": "S", "Path": "\\\\SRV-OLD01\\Data", "Action": "U", "Label": "Shared" }, { "Letter": "H", "Path": "\\\\srv-old01.contoso.local\\Users$\\%USERNAME%", "Action": "R", "Label": "Home" } ],
+      "PrinterMaps": [ { "Name": "HP-Floor1", "Path": "\\\\SRV-OLD01\\HP-Floor1", "Action": "U", "Default": true } ] }
+  ],
+  "AdUserPaths": { "UsersReferencingThisServer": 42 },
+  "IpInventory": { "FreeRanges": [ { "Subnet": "10.0.0.0/23", "Start": "10.0.0.20", "End": "10.0.0.49", "Count": 30 } ] },
+  "KnownApplications": [
+    { "Application": "Active Directory Certificate Services", "ServiceName": "CertSvc", "Severity": "Blocker", "MigrationNote": "Separate workstream." },
+    { "Application": "Network Policy Server", "ServiceName": "IAS", "Severity": "High", "MigrationNote": "RADIUS clients hold the IP." }
+  ],
+  "References": [
+    { "Severity": "Blocker", "SourceType": "Certificate Authority", "Location": "CertSvc", "Value": "contoso-SRV-OLD01-CA", "MatchedOn": "SRV-OLD01", "Remediation": "Plan the CA move." },
+    { "Severity": "High", "SourceType": "Group Policy", "Location": "Drive Maps", "Value": "\\\\SRV-OLD01\\Data", "MatchedOn": "SRV-OLD01", "Remediation": "Repoint." },
+    { "Severity": "High", "SourceType": "DHCP option 66", "Location": "Scope 10.0.0.0", "Value": "10.0.0.10", "MatchedOn": "10.0.0.10", "Remediation": "Repoint TFTP." },
+    { "Severity": "Medium", "SourceType": "Scheduled task", "Location": "\\Backup-Copy", "Value": "robocopy E:\\Data \\\\10.0.0.10\\backup", "MatchedOn": "10.0.0.10", "Remediation": "Update path." }
+  ],
+  "ScheduledTasks": [ { "TaskName": "Backup-Copy", "TaskPath": "\\", "RunAsUser": "CONTOSO\\svc-backup" } ],
+  "Applications": [ { "Name": "LOB App", "Publisher": "Contoso Software", "Version": "4.2" } ],
+  "Meta": { "KitVersion": "2.0.0", "ScriptName": "Invoke-ServerDiscovery.ps1" },
+  "CollectionLedger": [
+    { "Collector": "Shares", "Key": "Shares", "Status": "Collected", "Seconds": 12.1, "Detail": "" },
+    { "Collector": "IIS", "Key": "IIS", "Status": "Partial", "Seconds": 1.0, "Detail": "WebAdministration module failed to load" },
+    { "Collector": "SQL Server", "Key": "SqlServer", "Status": "Skipped", "Seconds": 0, "Detail": "No SQL instances" }
+  ]
+}
